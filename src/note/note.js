@@ -17,6 +17,7 @@
   const imageBtn = document.getElementById('image-btn');
   const undoBtn = document.getElementById('undo-btn');
   const overviewBtn = document.getElementById('overview-btn');
+  const minimizeBtn = document.getElementById('minimize-btn');
   const closeBtn = document.getElementById('close-btn');
 
   let noteId = null;
@@ -236,6 +237,8 @@
   newBtn.addEventListener('click', () => window.notesAPI.create());
 
   overviewBtn.addEventListener('click', () => window.windowAPI.openOverview());
+
+  minimizeBtn.addEventListener('click', () => window.windowAPI.minimize(noteId));
 
   closeBtn.addEventListener('click', () => {
     flushSave();
