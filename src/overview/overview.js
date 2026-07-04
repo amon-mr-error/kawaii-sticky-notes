@@ -2,6 +2,7 @@
   const noteList = document.getElementById('note-list');
   const emptyState = document.getElementById('empty-state');
   const emptyText = document.getElementById('empty-text');
+  const emptyHint = document.getElementById('empty-hint');
   const trashActions = document.getElementById('trash-actions');
   const navList = document.getElementById('nav-list');
   const searchInput = document.getElementById('search-input');
@@ -174,11 +175,11 @@
     return item;
   }
 
-  const EMPTY_TITLES = {
-    all: 'No notes yet — tap + to start!',
-    favorites: 'No favorites yet',
-    archived: 'Nothing archived',
-    trash: 'Trash is empty',
+  const EMPTY_MESSAGES = {
+    all:       { text: 'No notes yet',       hint: 'Tap <strong>+</strong> above to create one!' },
+    favorites: { text: 'No favorites yet',   hint: 'Star a note to see it here' },
+    archived:  { text: 'Nothing archived',    hint: 'Archive notes you want to keep but hide' },
+    trash:     { text: 'Trash is empty',       hint: 'Deleted notes will appear here' },
   };
 
   function render() {
@@ -189,7 +190,9 @@
     const hasNotes = list.length > 0;
     noteList.hidden = !hasNotes;
     emptyState.hidden = hasNotes;
-    emptyText.textContent = EMPTY_TITLES[currentView] || 'Nothing here';
+    const msg = EMPTY_MESSAGES[currentView] || { text: 'Nothing here', hint: '' };
+    emptyText.textContent = msg.text;
+    emptyHint.innerHTML = msg.hint;
     trashActions.hidden = !(currentView === 'trash' && hasNotes);
   }
 

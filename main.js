@@ -33,7 +33,6 @@ const noteWindows = new Map(); // id -> BrowserWindow
 const gifWindows = new Map(); // id -> BrowserWindow
 
 const ICON_PATH = path.join(__dirname, 'assets', 'icon.png');
-const TRAY_ICON_PATH = path.join(__dirname, 'assets', 'tray-icon.png');
 
 const NOTE_DEFAULT_WIDTH = 280;
 const NOTE_DEFAULT_HEIGHT = 300;
@@ -225,8 +224,11 @@ function newNote(overrides = {}) {
 }
 
 function buildTray() {
-  let image = nativeImage.createFromPath(TRAY_ICON_PATH);
-  if (image.isEmpty()) image = nativeImage.createFromPath(ICON_PATH);
+  let image = nativeImage.createFromPath(ICON_PATH);
+  // Resize for tray (typically 22x22 on Linux, 16x16-22x22 elsewhere)
+  if (!image.isEmpty()) {
+    image = image.resize({ width: 22, height: 22 });
+  }
   tray = new Tray(image);
   tray.setToolTip('Kawaii Sticky Notes');
   const menu = Menu.buildFromTemplate([
