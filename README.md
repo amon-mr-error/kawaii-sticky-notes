@@ -58,6 +58,34 @@ npm start
 ```
 That's it — the app will start in your system tray with a welcome note.
 
+## Download a release
+
+Once a release is published, visit the [Releases page](https://github.com/amon-mr-error/kawaii-sticky-notes/releases) and expand **Assets**.
+
+| Platform | Package |
+| --- | --- |
+| Ubuntu, Debian and derivatives (x64) | `.deb` |
+| Linux x64, portable | `.AppImage` |
+| Apple Silicon Mac | arm64 `.dmg` |
+| Intel Mac | x64 `.dmg` |
+
+For a downloaded Debian package, run `sudo apt install ./filename.deb` from the download directory, substituting the actual filename. For an AppImage, run `chmod +x filename.AppImage` and then `./filename.AppImage`. Some distributions require FUSE support for AppImages. On macOS, open the DMG and drag the app into Applications.
+
+The initial automated macOS builds do not use a Developer ID certificate or notarization. Gatekeeper may block them. Only run a build from a source you trust. Signed and notarized distribution can be added later.
+
+### Build a release as the maintainer
+
+The GitHub Actions workflow builds Linux x64 and macOS arm64/x64 packages. Run **Actions → Build desktop releases → Run workflow** to test builds and download their artifacts. A manual branch run does not create a release.
+
+To publish, update the version in `package.json` and `package-lock.json` if needed, commit the changes, and push a matching version tag. For the current version:
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+After all builds succeed, the workflow creates a draft release with the installers. Review the assets and release notes under **Releases**, then publish the draft. Use a new version and tag for subsequent releases. Test the installers on real machines before publishing.
+
 ## 📂 Data Privacy & Storage
 
 Notes are saved locally as plain JSON. **Nothing leaves your machine, no account, no sync.**

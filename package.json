@@ -24,6 +24,7 @@
   },
   "build": {
     "appId": "com.kawaiinotes.app",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "productName": "Kawaii Sticky Notes",
     "afterPack": "scripts/afterPack.js",
     "directories": {
