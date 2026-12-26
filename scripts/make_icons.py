@@ -1,3 +1,4 @@
+from pathlib import Path
 import math
 from PIL import Image, ImageDraw
 
@@ -68,6 +69,6 @@ def make_icon(size, with_shadow=True):
 
 for size, name in [(1024, 'icon_1024'), (256, 'icon_256'), (64, 'tray_64'), (32, 'tray_32')]:
     icon = make_icon(size, with_shadow=(size >= 128))
-    icon.save(f'/home/claude/kawaii-sticky-notes/build/{name}.png')
+    icon.save(Path(__file__).resolve().parents[1] / 'build' / f'{name}.png')
 
 print('done')

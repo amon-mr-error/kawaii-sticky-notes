@@ -80,8 +80,8 @@ The GitHub Actions workflow builds Linux x64 and macOS arm64/x64 packages. Run *
 To publish, update the version in `package.json` and `package-lock.json` if needed, commit the changes, and push a matching version tag. For the current version:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.0.1
+git push origin v1.0.1
 ```
 
 After all builds succeed, the workflow creates a draft release with the installers. Review the assets and release notes under **Releases**, then publish the draft. Use a new version and tag for subsequent releases. Test the installers on real machines before publishing.

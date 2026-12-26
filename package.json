@@ -1,6 +1,6 @@
 {
   "name": "kawaii-sticky-notes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Cute pastel sticky notes desktop app, in the style of Windows Sticky Notes",
   "main": "main.js",
   "author": "Amon <kes.karna12@gmail.com>",
@@ -48,7 +48,7 @@
     "mac": {
       "target": ["dmg", "zip"],
       "category": "public.app-category.utilities",
-      "icon": "build/icon.png"
+      "icon": "build/icon_1024.png"
     }
   }
 }
